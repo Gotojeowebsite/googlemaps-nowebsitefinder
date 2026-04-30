@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIXIT Contractors | Retro-Futuristic</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
+
+        :root {
+            --bg-color: #0b0c10;
+            --text-main: #c5c6c7;
+            --neon-blue: #66fcf1;
+            --neon-blue-dark: #45a29e;
+            --neon-pink: #f0f;
+            --grid-color: rgba(102, 252, 241, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Share Tech Mono', monospace; background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+        
+        /* Grid Background Effect */
+        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-image: linear-gradient(var(--grid-color) 1px, transparent 1px), linear-gradient(90deg, var(--grid-color) 1px, transparent 1px); background-size: 30px 30px; z-index: -1; transform: perspective(500px) rotateX(60deg) translateY(-100px) translateZ(-200px); animation: gridMove 20s linear infinite; }
+        @keyframes gridMove { 0% { background-position: 0 0; } 100% { background-position: 0 30px; } }
+
+        /* Typography */
+        h1, h2, h3, .logo { font-family: 'Orbitron', sans-serif; text-transform: uppercase; }
+        h1 { font-size: 4rem; color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue); margin-bottom: 20px; font-weight: 900; }
+        h2 { font-size: 2.5rem; color: var(--neon-pink); text-shadow: 0 0 5px var(--neon-pink); margin-bottom: 40px; text-align: center; border-bottom: 2px solid var(--neon-blue-dark); display: inline-block; padding-bottom: 10px; }
+        
+        /* Glitch Effect */
+        .glitch { position: relative; display: inline-block; }
+        .glitch::before, .glitch::after { content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-color); }
+        .glitch::before { left: 2px; text-shadow: -1px 0 red; animation: glitch-anim-1 2s infinite linear alternate-reverse; clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%); }
+        .glitch::after { left: -2px; text-shadow: -1px 0 blue; animation: glitch-anim-2 3s infinite linear alternate-reverse; clip-path: polygon(0 80%, 100% 20%, 100% 100%, 0 100%); }
+        @keyframes glitch-anim-1 { 0% { clip-path: polygon(0 2%, 100% 2%, 100% 5%, 0 5%); } 20% { clip-path: polygon(0 15%, 100% 15%, 100% 15%, 0 15%); } 40% { clip-path: polygon(0 10%, 100% 10%, 100% 20%, 0 20%); } 60% { clip-path: polygon(0 1%, 100% 1%, 100% 2%, 0 2%); } 80% { clip-path: polygon(0 33%, 100% 33%, 100% 33%, 0 33%); } 100% { clip-path: polygon(0 44%, 100% 44%, 100% 44%, 0 44%); } }
+        @keyframes glitch-anim-2 { 0% { clip-path: polygon(0 25%, 100% 25%, 100% 30%, 0 30%); } 20% { clip-path: polygon(0 3%, 100% 3%, 100% 3%, 0 3%); } 40% { clip-path: polygon(0 5%, 100% 5%, 100% 20%, 0 20%); } 60% { clip-path: polygon(0 2%, 100% 2%, 100% 2%, 0 2%); } 80% { clip-path: polygon(0 5%, 100% 5%, 100% 5%, 0 5%); } 100% { clip-path: polygon(0 8%, 100% 8%, 100% 8%, 0 8%); } }
+
+        /* General Layout */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 80px 0; position: relative; z-index: 1; }
+
+        /* Header */
+        header { position: sticky; top: 0; background: rgba(11, 12, 16, 0.9); border-bottom: 2px solid var(--neon-blue); z-index: 1000; backdrop-filter: blur(5px); }
+        header .container { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+        .logo { font-size: 2rem; color: var(--neon-blue); text-decoration: none; text-shadow: 0 0 5px var(--neon-blue); }
+        nav { display: flex; gap: 30px; }
+        nav a { color: var(--text-main); text-decoration: none; font-size: 1.1rem; transition: all 0.3s; position: relative; }
+        nav a:hover { color: var(--neon-pink); text-shadow: 0 0 5px var(--neon-pink); }
+        nav a::before { content: '>'; position: absolute; left: -15px; opacity: 0; color: var(--neon-blue); transition: opacity 0.3s; }
+        nav a:hover::before { opacity: 1; }
+
+        /* Buttons */
+        .btn { display: inline-block; padding: 15px 30px; background: transparent; color: var(--neon-blue); border: 2px solid var(--neon-blue); font-family: 'Orbitron', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; text-decoration: none; position: relative; overflow: hidden; transition: 0.3s; box-shadow: 0 0 10px rgba(102, 252, 241, 0.2) inset; cursor: pointer; }
+        .btn:hover { background: var(--neon-blue); color: var(--bg-color); box-shadow: 0 0 20px var(--neon-blue); }
+        
+        /* Hero */
+        .hero { height: 90vh; display: flex; align-items: center; justify-content: center; text-align: center; background: radial-gradient(circle at center, rgba(69, 162, 158, 0.2) 0%, transparent 60%); }
+        .hero p { font-size: 1.5rem; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto; }
+
+        /* Terminal Style Cards */
+        .term-card { border: 1px solid var(--neon-blue-dark); background: rgba(11, 12, 16, 0.8); padding: 30px; position: relative; box-shadow: 0 0 15px rgba(69, 162, 158, 0.1); transition: 0.3s; }
+        .term-card:hover { border-color: var(--neon-pink); box-shadow: 0 0 15px rgba(255, 0, 255, 0.2); transform: translateY(-5px); }
+        .term-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: repeating-linear-gradient(90deg, var(--neon-blue-dark), var(--neon-blue-dark) 10px, transparent 10px, transparent 20px); }
+
+        /* Grids */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+
+        /* About */
+        .badges { display: flex; gap: 15px; margin-top: 30px; flex-wrap: wrap; }
+        .badge { padding: 5px 15px; border: 1px dashed var(--neon-pink); color: var(--neon-pink); }
+
+        /* Services */
+        .service-icon { font-size: 3rem; color: var(--neon-blue); margin-bottom: 20px; font-family: sans-serif; }
+        .term-card h3 { color: var(--neon-blue); margin-bottom: 15px; }
+
+        /* Process */
+        .process-step { display: flex; align-items: center; gap: 20px; margin-bottom: 30px; }
+        .step-num { font-family: 'Orbitron'; font-size: 3rem; color: var(--neon-pink); text-shadow: 0 0 10px rgba(255,0,255,0.5); }
+        .step-content { border-left: 2px solid var(--neon-blue-dark); padding-left: 20px; }
+
+        /* Gallery */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; }
+        .gallery-item { position: relative; overflow: hidden; border: 1px solid var(--neon-blue-dark); aspect-ratio: 4/3; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; filter: sepia(100%) hue-rotate(150deg) saturate(200%); transition: 0.5s; }
+        .gallery-item:hover img { filter: none; transform: scale(1.1); }
+        .gallery-overlay { position: absolute; bottom: -100%; left: 0; width: 100%; background: rgba(11, 12, 16, 0.9); padding: 10px; border-top: 1px solid var(--neon-pink); transition: 0.4s; text-align: center; font-family: 'Orbitron'; color: var(--neon-pink); }
+        .gallery-item:hover .gallery-overlay { bottom: 0; }
+
+        /* Testimonials */
+        .test-card { border-style: dashed; text-align: center; }
+
+        /* FAQ */
+        details { background: rgba(11, 12, 16, 0.8); border: 1px solid var(--neon-blue-dark); margin-bottom: 15px; padding: 20px; cursor: pointer; }
+        summary { font-family: 'Orbitron'; color: var(--neon-blue); font-size: 1.2rem; outline: none; list-style: none; display: flex; justify-content: space-between; }
+        summary::-webkit-details-marker { display: none; }
+        details[open] summary { color: var(--neon-pink); border-bottom: 1px dashed var(--neon-blue-dark); padding-bottom: 15px; margin-bottom: 15px; }
+
+        /* Contact */
+        .contact-form input, .contact-form select, .contact-form textarea { width: 100%; padding: 15px; margin-bottom: 20px; background: rgba(69, 162, 158, 0.05); border: 1px solid var(--neon-blue-dark); color: var(--neon-blue); font-family: 'Share Tech Mono'; outline: none; transition: 0.3s; }
+        .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { border-color: var(--neon-pink); box-shadow: 0 0 10px rgba(255,0,255,0.2); }
+        .contact-form textarea { height: 150px; resize: vertical; }
+        .map-container { height: 300px; border: 1px solid var(--neon-blue-dark); display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(45deg, rgba(69, 162, 158, 0.1), rgba(69, 162, 158, 0.1) 10px, transparent 10px, transparent 20px); font-family: 'Orbitron'; color: var(--neon-pink); font-size: 1.5rem; text-transform: uppercase; margin-top: 30px; }
+
+        /* Footer */
+        footer { border-top: 2px solid var(--neon-blue); padding: 40px 0; text-align: center; background: #000; }
+        .footer-links a { color: var(--text-main); margin: 0 15px; text-decoration: none; }
+        .footer-links a:hover { color: var(--neon-pink); }
+
+        @media (max-width: 768px) {
+            header .container { flex-direction: column; height: auto; padding: 15px; gap: 15px; }
+            h1 { font-size: 2.5rem; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <a href="#" class="logo">FIXIT_CTRL</a>
+        <nav>
+            <a href="#sys_info">SYS_INFO</a>
+            <a href="#modules">MODULES</a>
+            <a href="#archives">ARCHIVES</a>
+            <a href="#uplink">UPLINK</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h1 class="glitch" data-text="UPGRADE YOUR PERIMETER">UPGRADE YOUR PERIMETER</h1>
+        <p>> INITIALIZING CYBER-FENCING PROTOCOLS...<br>> FIXIT CONTRACTORS READY FOR DEPLOYMENT.<br>> WE BUILD BOUNDARIES FOR THE FUTURE.</p>
+        <a href="#uplink" class="btn">INITIALIZE_ESTIMATE.EXE</a>
+    </div>
+</section>
+
+<section id="sys_info" class="container">
+    <div style="text-align: center;"><h2>[ SYS_INFO: ABOUT_US ]</h2></div>
+    <div class="grid-2">
+        <div class="term-card">
+            <h3>> SYSTEM_HISTORY</h3>
+            <p>Established in the neon glow of the new era, FIXIT Contractors merges traditional structural integrity with hyper-modern aesthetics. We construct fortified perimeters designed to withstand the tests of time and technology.</p>
+            <div class="badges">
+                <span class="badge">[LICENSED_OP]</span>
+                <span class="badge">[FULLY_INSURED]</span>
+                <span class="badge">[V2.0_CERTIFIED]</span>
+            </div>
+        </div>
+        <div style="border: 2px solid var(--neon-pink); position: relative;">
+            <img src="https://image.pollinations.ai/prompt/cyberpunk%20neon%20metal%20fence%20night?width=800&height=600&nologo=true" alt="Cyber Fence" style="width: 100%; height: 100%; object-fit: cover; filter: sepia(100%) hue-rotate(250deg) saturate(300%);">
+            <div style="position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.8); color: var(--neon-pink); padding: 5px; font-family: 'Orbitron'; border: 1px solid var(--neon-pink);">CAM_01_ACTIVE</div>
+        </div>
+    </div>
+</section>
+
+<section id="modules" class="container">
+    <div style="text-align: center;"><h2>[ ACTIVE_MODULES: SERVICES ]</h2></div>
+    <div class="grid-3">
+        <div class="term-card">
+            <div class="service-icon">▤</div>
+            <h3>RESIDENTIAL_SHIELDING</h3>
+            <p>Next-gen privacy barriers for personal sectors. Materials include synthetic composites, treated timber, and laser-cut metal plating.</p>
+        </div>
+        <div class="term-card">
+            <div class="service-icon">◰</div>
+            <h3>COMMERCIAL_GATES</h3>
+            <p>Automated access control systems. Heavy-duty mechanization integrated with smart-grid security protocols.</p>
+        </div>
+        <div class="term-card">
+            <div class="service-icon">◩</div>
+            <h3>SYSTEM_REPAIRS</h3>
+            <p>Rapid deployment patching for compromised perimeters. Restoring structural integrity post-breach or storm damage.</p>
+        </div>
+        <div class="term-card">
+            <div class="service-icon">▚</div>
+            <h3>CUSTOM_FABRICATION</h3>
+            <p>Bespoke metalwork engineered in our plasma-forge. Unique geometric designs tailored to your grid coordinates.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container">
+    <div style="text-align: center;"><h2>[ EXECUTION_PROTOCOL ]</h2></div>
+    <div class="grid-2">
+        <div>
+            <div class="process-step">
+                <div class="step-num">01</div>
+                <div class="step-content">
+                    <h3 style="color: var(--neon-blue); font-family: 'Orbitron';">SCAN & ASSESS</h3>
+                    <p>Drone mapping and on-site topographical analysis to establish project parameters.</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-num">02</div>
+                <div class="step-content">
+                    <h3 style="color: var(--neon-blue); font-family: 'Orbitron';">GENERATE_BLUEPRINT</h3>
+                    <p>Rendering structural designs in 3D for client approval and resource allocation.</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-num">03</div>
+                <div class="step-content">
+                    <h3 style="color: var(--neon-blue); font-family: 'Orbitron';">MATERIALIZE</h3>
+                    <p>Physical construction phase executing precise installation algorithms.</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-num">04</div>
+                <div class="step-content">
+                    <h3 style="color: var(--neon-blue); font-family: 'Orbitron';">SYSTEM_TEST</h3>
+                    <p>Final diagnostic check of all gates, locks, and structural joints.</p>
+                </div>
+            </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: center;">
+             <div style="width: 300px; height: 300px; border: 5px solid var(--neon-blue); border-radius: 50%; border-top-color: transparent; animation: spin 4s linear infinite; display: flex; align-items: center; justify-content: center;">
+                 <div style="width: 250px; height: 250px; border: 3px solid var(--neon-pink); border-radius: 50%; border-bottom-color: transparent; animation: spin 3s linear infinite reverse; display: flex; align-items: center; justify-content: center; font-family: 'Orbitron'; font-size: 1.5rem; color: var(--neon-blue);">PROCESSING</div>
+             </div>
+             <style>@keyframes spin { 100% { transform: rotate(360deg); } }</style>
+        </div>
+    </div>
+</section>
+
+<section id="archives" class="container">
+    <div style="text-align: center;"><h2>[ DATA_ARCHIVES: WORK ]</h2></div>
+    <div class="gallery">
+        <div class="gallery-item">
+            <img src="https://image.pollinations.ai/prompt/high%20tech%20wood%20panel%20fence?width=800&height=600&nologo=true" alt="Log 1">
+            <div class="gallery-overlay">FILE: WOOD_PANEL_V1</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://image.pollinations.ai/prompt/iron%20security%20gate%20neon?width=800&height=600&nologo=true" alt="Log 2">
+            <div class="gallery-overlay">FILE: IRON_GATE_X</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://image.pollinations.ai/prompt/secure%20entry%20facility%20fence?width=800&height=600&nologo=true" alt="Log 3">
+            <div class="gallery-overlay">FILE: SECURE_ENTRY_B</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://image.pollinations.ai/prompt/futuristic%20composite%20fence?width=800&height=600&nologo=true" alt="Log 4">
+            <div class="gallery-overlay">FILE: COMPOSITE_DEF</div>
+        </div>
+    </div>
+</section>
+
+<section class="container">
+    <div style="text-align: center;"><h2>[ USER_FEEDBACK_LOGS ]</h2></div>
+    <div class="grid-3">
+        <div class="term-card test-card" style="grid-column: 1 / -1;">
+            <p>"> INTERESTED IN OUR NETWORK REPUTATION?"</p>
+            <br>
+            <a href="#" class="btn">CHECK_MAPS_LINK</a>
+        </div>
+    </div>
+</section>
+
+<section class="container">
+    <div style="text-align: center;"><h2>[ QUERY_DATABASE ]</h2></div>
+    <div style="max-width: 800px; margin: 0 auto;">
+        <details>
+            <summary>DO YOU PROCESS CUSTOM MATERIAL REQUESTS? <span>▼</span></summary>
+            <p>AFFIRMATIVE. OUR PLASMA-FORGE AND COMPOSITE FABRICATORS CAN HANDLE NON-STANDARD MATERIAL SPECS UPON REQUEST.</p>
+        </details>
+        <details>
+            <summary>WHAT IS THE ESTIMATED DURATION OF INSTALLATION? <span>▼</span></summary>
+            <p>STANDARD RESIDENTIAL SHIELDING REQUIRES 2-4 SOLAR CYCLES. COMPLEX AUTOMATED GATES MAY REQUIRE EXTENDED CALIBRATION TIME.</p>
+        </details>
+        <details>
+            <summary>ARE YOUR SYSTEMS PROTECTED BY WARRANTY? <span>▼</span></summary>
+            <p>AFFIRMATIVE. WE PROVIDE CRAFTSMANSHIP GUARANTEES.</p>
+        </details>
+    </div>
+</section>
+
+<section id="uplink" class="container">
+    <div style="text-align: center;"><h2>[ ESTABLISH_UPLINK ]</h2></div>
+    <div class="grid-2">
+        <div class="term-card">
+            <form class="contact-form">
+                <input type="text" placeholder="ENTER_IDENTIFIER (NAME)" required>
+                <input type="email" placeholder="ENTER_COMM_LINK (EMAIL)" required>
+                <input type="tel" placeholder="ENTER_NUMERIC_ID (PHONE)">
+                <select required>
+                    <option value="" disabled selected>SELECT_REQUIRED_MODULE</option>
+                    <option value="res">RESIDENTIAL_SHIELD</option>
+                    <option value="com">COMMERCIAL_GATE</option>
+                    <option value="rep">SYSTEM_REPAIR</option>
+                    <option value="cus">CUSTOM_FAB</option>
+                </select>
+                <textarea placeholder="INPUT_MISSION_PARAMETERS (MESSAGE)" required></textarea>
+                <button type="submit" class="btn" style="width: 100%;">TRANSMIT_DATA</button>
+            </form>
+        </div>
+        <div class="term-card">
+            <h3>> BASE_COORDINATES</h3>
+            <p>OPERATING ACROSS ALL METROPOLITAN SECTORS.</p>
+            <br>
+            <p><strong>ONLINE_HOURS:</strong><br>CYCLES 1-5 (MON-FRI): 0800 - 1800<br>CYCLE 6 (SAT): 0900 - 1400<br>CYCLE 7 (SUN): OFFLINE</p>
+            <br>
+            <p><strong>COMM_CHANNELS:</strong><br>VOICE: (555) 999-CYBR<br>DATA: UPLINK@FIXITCTRL.NET</p>
+            
+            <div class="map-container">
+                [ MAP_DATA_ENCRYPTED ]
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="glitch logo" data-text="FIXIT_CTRL" style="font-size: 1.5rem; margin-bottom: 20px;">FIXIT_CTRL</div>
+        <div class="footer-links">
+            <a href="#">PRIVACY_PROTOCOL</a>
+            <a href="#">TERMS_OF_ENGAGEMENT</a>
+        </div>
+        <p style="margin-top: 20px; font-size: 0.8rem; color: #555;">&copy; 2024 FIXIT CONTRACTORS. ALL NETWORK RIGHTS RESERVED.</p>
+    </div>
+</footer>
+
+<script>
+    document.querySelectorAll('details').forEach(detail => {
+        detail.addEventListener('toggle', () => {
+            const span = detail.querySelector('summary span');
+            span.textContent = detail.open ? '▲' : '▼';
+        });
+    });
+</script>
+</body>
+</html>

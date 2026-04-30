@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Texas Fence Installation LLC | Scandinavian</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --bg-color: #Fdfcfb;
+            --text-main: #3d3b3c;
+            --text-light: #7a7778;
+            --accent-wood: #c49a6c;
+            --accent-blue: #a3b8c8;
+            --white: #ffffff;
+            --gray-light: #f4f3f1;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Lato', sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.7; font-weight: 300; }
+        
+        h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 400; color: var(--text-main); }
+        h1 { font-size: 3.5rem; line-height: 1.2; margin-bottom: 1.5rem; }
+        h2 { font-size: 2.5rem; margin-bottom: 2rem; text-align: center; }
+        
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 5%; }
+        section { padding: 6rem 0; }
+
+        /* Header */
+        header { position: sticky; top: 0; background-color: rgba(253, 252, 251, 0.95); backdrop-filter: blur(10px); padding: 1.5rem 0; z-index: 1000; border-bottom: 1px solid var(--gray-light); }
+        header .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; text-decoration: none; color: var(--text-main); letter-spacing: 1px; }
+        nav { display: flex; gap: 2.5rem; }
+        nav a { text-decoration: none; color: var(--text-light); font-size: 0.9rem; letter-spacing: 1px; transition: color 0.3s ease; }
+        nav a:hover { color: var(--accent-wood); }
+
+        /* Buttons */
+        .btn { display: inline-block; padding: 1rem 2.5rem; background-color: transparent; border: 1px solid var(--text-main); color: var(--text-main); text-decoration: none; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; transition: all 0.4s ease; cursor: pointer; }
+        .btn:hover { background-color: var(--text-main); color: var(--white); }
+        .btn-fill { background-color: var(--accent-wood); border-color: var(--accent-wood); color: var(--white); }
+        .btn-fill:hover { background-color: #b0875b; border-color: #b0875b; }
+
+        /* Hero */
+        .hero { display: flex; align-items: center; justify-content: center; text-align: center; padding: 8rem 5%; background: linear-gradient(to bottom, var(--gray-light) 0%, var(--bg-color) 100%); }
+        .hero-content { max-width: 700px; }
+        .hero p { font-size: 1.2rem; color: var(--text-light); margin-bottom: 2.5rem; }
+
+        /* Grids */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; }
+
+        /* About */
+        .img-wrap { padding: 1rem; background-color: var(--white); box-shadow: 0 10px 30px rgba(0,0,0,0.03); }
+        .img-wrap img { width: 100%; display: block; filter: sepia(20%) hue-rotate(-10deg); }
+        .badges { display: flex; gap: 2rem; margin-top: 2rem; border-top: 1px solid var(--gray-light); padding-top: 2rem; }
+        .badge { text-align: center; }
+        .badge span { display: block; font-family: 'Playfair Display'; font-size: 1.5rem; color: var(--accent-wood); margin-bottom: 0.5rem; }
+
+        /* Services */
+        .service-card { text-align: center; padding: 3rem 2rem; background-color: var(--white); transition: transform 0.4s ease; box-shadow: 0 5px 15px rgba(0,0,0,0.02); }
+        .service-card:hover { transform: translateY(-10px); }
+        .service-card h3 { font-size: 1.3rem; margin-bottom: 1rem; }
+        .icon-circle { width: 60px; height: 60px; background-color: var(--gray-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: var(--accent-wood); font-size: 1.5rem; }
+
+        /* Process */
+        .process-list { list-style: none; counter-reset: step-counter; max-width: 600px; margin: 0 auto; }
+        .process-list li { position: relative; padding-left: 4rem; margin-bottom: 3rem; }
+        .process-list li::before { counter-increment: step-counter; content: "0" counter(step-counter); position: absolute; left: 0; top: -5px; font-family: 'Playfair Display'; font-size: 2rem; color: var(--accent-blue); opacity: 0.5; }
+        .process-list h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+
+        /* Gallery */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+        .gallery-img { width: 100%; aspect-ratio: 4/5; object-fit: cover; transition: opacity 0.4s ease; }
+        .gallery-img:hover { opacity: 0.8; }
+
+        /* Testimonials */
+        .testimonial-section { background-color: var(--accent-blue); color: var(--white); }
+        .testimonial-section h2 { color: var(--white); }
+        .test-card { background-color: rgba(255,255,255,0.1); padding: 3rem; text-align: center; }
+
+        /* FAQ */
+        .faq-wrapper { max-width: 700px; margin: 0 auto; }
+        details { padding: 1.5rem 0; border-bottom: 1px solid var(--gray-light); }
+        summary { font-size: 1.1rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; color: var(--text-main); }
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: '+'; font-weight: 300; font-size: 1.5rem; color: var(--text-light); }
+        details[open] summary::after { content: '−'; }
+        details p { padding-top: 1rem; color: var(--text-light); }
+
+        /* Contact */
+        .contact-section { background-color: var(--gray-light); }
+        .contact-form input, .contact-form select, .contact-form textarea { width: 100%; padding: 1rem; margin-bottom: 1.5rem; border: none; border-bottom: 1px solid #ccc; background: transparent; font-family: 'Lato', sans-serif; font-size: 1rem; outline: none; transition: border-color 0.3s; }
+        .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { border-color: var(--accent-wood); }
+        .contact-form textarea { height: 120px; resize: vertical; }
+        .contact-info { padding-left: 2rem; border-left: 1px solid #ddd; }
+        .map-ph { width: 100%; height: 250px; background-color: #eaeaea; margin-top: 2rem; display: flex; align-items: center; justify-content: center; color: var(--text-light); }
+
+        /* Footer */
+        footer { padding: 4rem 0; text-align: center; font-size: 0.9rem; color: var(--text-light); border-top: 1px solid var(--gray-light); }
+        .footer-links { margin: 1.5rem 0; }
+        .footer-links a { color: var(--text-light); text-decoration: none; margin: 0 1rem; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--text-main); }
+
+        @media (max-width: 768px) {
+            header .container { flex-direction: column; gap: 1rem; }
+            h1 { font-size: 2.5rem; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .contact-info { padding-left: 0; border-left: none; border-top: 1px solid #ddd; padding-top: 2rem; margin-top: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <a href="#" class="logo">Texas Fence Installation</a>
+        <nav>
+            <a href="#about">Story</a>
+            <a href="#services">Services</a>
+            <a href="#portfolio">Gallery</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container hero-content">
+        <h1>Simplicity in Design, Strength in Structure.</h1>
+        <p>Bringing clean lines, natural materials, and functional beauty to Texas properties through expert fencing installation.</p>
+        <a href="#contact" class="btn btn-fill">Request a Quote</a>
+    </div>
+</section>
+
+<section id="about" class="container">
+    <div class="grid-2">
+        <div>
+            <h2>Our Story</h2>
+            <p>We believe that a fence should do more than delineate a boundary; it should harmonize with its environment. Texas Fence Installation LLC embraces a philosophy of functional minimalism, utilizing high-quality materials to create serene and secure outdoor spaces.</p>
+            <p>Our craftsmen focus on the essential elements of design—light, texture, and durability—ensuring your installation is both beautiful and built to last the harsh Texas seasons.</p>
+            <div class="badges">
+                <div class="badge"><span>Professional</span>Team</div>
+                <div class="badge"><span>Fully</span>Licensed</div>
+                <div class="badge"><span>Quality</span>Warranty</div>
+            </div>
+        </div>
+        <div class="img-wrap">
+            <img src="https://image.pollinations.ai/prompt/scandinavian%20style%20horizontal%20wood%20fence?width=800&height=600&nologo=true" alt="Wood Fence">
+        </div>
+    </div>
+</section>
+
+<section id="services" class="container">
+    <h2>Offerings</h2>
+    <div class="grid-3">
+        <div class="service-card">
+            <div class="icon-circle">⌂</div>
+            <h3>Residential Fencing</h3>
+            <p>Natural cedar and horizontal slat designs that provide privacy while maintaining an airy aesthetic.</p>
+        </div>
+        <div class="service-card">
+            <div class="icon-circle">⊟</div>
+            <h3>Commercial Gates</h3>
+            <p>Sleek, automated steel gating systems for secure and effortless access control.</p>
+        </div>
+        <div class="service-card">
+            <div class="icon-circle">🔧</div>
+            <h3>Restoration</h3>
+            <p>Careful repair and treating of existing wood structures to restore their natural hue and integrity.</p>
+        </div>
+    </div>
+</section>
+
+<section id="process" class="container">
+    <h2>The Process</h2>
+    <ul class="process-list">
+        <li>
+            <h3>Dialogue</h3>
+            <p>We listen to your needs and assess the landscape to understand the context of the installation.</p>
+        </li>
+        <li>
+            <h3>Design</h3>
+            <p>Proposing material selections and structural designs that prioritize clean lines and functionality.</p>
+        </li>
+        <li>
+            <h3>Craft</h3>
+            <p>Meticulous installation with a focus on seamless joinery and structural stability.</p>
+        </li>
+        <li>
+            <h3>Review</h3>
+            <p>A final walk-through to ensure the project meets our rigorous standards of simplicity and quality.</p>
+        </li>
+    </ul>
+</section>
+
+<section id="portfolio" class="container">
+    <h2>Gallery</h2>
+    <div class="gallery">
+        <img src="https://image.pollinations.ai/prompt/minimalist%20wood%20fence?width=800&height=600&nologo=true" alt="Fence" class="gallery-img">
+        <img src="https://image.pollinations.ai/prompt/modern%20scandinavian%20fence?width=800&height=600&nologo=true" alt="Fence" class="gallery-img">
+        <img src="https://image.pollinations.ai/prompt/horizontal%20cedar%20fence?width=800&height=600&nologo=true" alt="Fence" class="gallery-img">
+        <img src="https://image.pollinations.ai/prompt/clean%20lines%20wooden%20gate?width=800&height=600&nologo=true" alt="Fence" class="gallery-img">
+    </div>
+</section>
+
+<section class="testimonial-section">
+    <div class="container">
+        <h2>Connect</h2>
+        <div class="grid-3">
+            <div class="test-card" style="grid-column: 1 / -1;">
+                <p>We'd love to hear from you.</p>
+                <a href="#contact" class="btn" style="color: var(--white); border-color: var(--white);">Check out our business on Google Maps</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container">
+    <h2>Questions & Answers</h2>
+    <div class="faq-wrapper">
+        <details>
+            <summary>What type of wood do you recommend?</summary>
+            <p>We favor Western Red Cedar for its natural resistance to rot and insects, as well as its beautiful, warm aesthetic that gracefully silvers over time if left untreated.</p>
+        </details>
+        <details>
+            <summary>How long does a typical installation take?</summary>
+            <p>Most residential projects are completed efficiently, ensuring minimal disruption to your daily life.</p>
+        </details>
+        <details>
+            <summary>Do you handle necessary permits?</summary>
+            <p>Yes, we manage all local permitting and utility checks to ensure a seamless and compliant installation process.</p>
+        </details>
+    </div>
+</section>
+
+<section id="contact" class="contact-section">
+    <div class="container">
+        <h2>Start a Conversation</h2>
+        <div class="grid-2">
+            <form class="contact-form">
+                <input type="text" placeholder="Name" required>
+                <input type="email" placeholder="Email" required>
+                <input type="tel" placeholder="Phone">
+                <select required>
+                    <option value="" disabled selected>Service of Interest</option>
+                    <option value="residential">Residential Fence</option>
+                    <option value="commercial">Automated Gate</option>
+                    <option value="repair">Restoration / Repair</option>
+                </select>
+                <textarea placeholder="Tell us about your space..." required></textarea>
+                <button type="submit" class="btn btn-fill">Send Message</button>
+            </form>
+            <div class="contact-info">
+                <h3>Texas Fence Installation LLC</h3>
+                <p style="margin-top: 1rem;">Bringing functional design to the Greater Texas Area.</p>
+                <br>
+                <p><strong>Hours:</strong> Mon-Fri, 8am - 5pm</p>
+                <p><strong>Phone:</strong> (555) 321-7654</p>
+                <p><strong>Email:</strong> hello@texasfence.com</p>
+                <div class="map-ph">Map Area</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="logo" style="margin-bottom: 1rem; font-size: 1.2rem;">Texas Fence Installation</div>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+        <p>&copy; 2024 Texas Fence Installation LLC. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    document.querySelectorAll('details').forEach(detail => {
+        detail.addEventListener('click', (e) => {
+            document.querySelectorAll('details').forEach(d => {
+                if (d !== detail) d.removeAttribute('open');
+            });
+        });
+    });
+</script>
+</body>
+</html>

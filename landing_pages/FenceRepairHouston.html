@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fence Repair Houston | Minimal Design</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+        :root {
+            --bg: #ffffff;
+            --text: #111111;
+            --text-light: #666666;
+            --accent: #000000;
+            --border: #e0e0e0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+        /* Typography */
+        h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; }
+        h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 1.5rem; }
+        h2 { font-size: 2.5rem; margin-bottom: 2rem; border-bottom: 2px solid var(--accent); display: inline-block; padding-bottom: 0.5rem; }
+        p { margin-bottom: 1rem; color: var(--text-light); }
+
+        /* Layout */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+        section { padding: 6rem 0; border-bottom: 1px solid var(--border); }
+
+        /* Header */
+        header { position: sticky; top: 0; background: rgba(255,255,255,0.98); padding: 1.5rem 0; z-index: 100; border-bottom: 1px solid var(--border); }
+        header .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.25rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        nav { display: flex; gap: 2rem; }
+        nav a { text-decoration: none; color: var(--text); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; transition: color 0.2s; }
+        nav a:hover { color: var(--text-light); }
+
+        /* Button */
+        .btn { display: inline-block; padding: 1rem 2rem; background: var(--accent); color: var(--bg); text-decoration: none; text-transform: uppercase; font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; transition: all 0.3s; border: 1px solid var(--accent); }
+        .btn:hover { background: var(--bg); color: var(--accent); }
+
+        /* Hero */
+        .hero { height: 80vh; display: flex; align-items: center; border-bottom: none; }
+        .hero-content { max-width: 800px; }
+        .hero p { font-size: 1.25rem; margin-bottom: 2.5rem; }
+
+        /* Grids */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; }
+
+        /* About */
+        .badges { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+        .badge { padding: 0.5rem 1rem; border: 1px solid var(--border); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* Services & Process */
+        .card { padding: 2rem; border: 1px solid var(--border); transition: transform 0.3s; }
+        .card:hover { transform: translateY(-5px); }
+        .card h3 { font-size: 1.25rem; margin-bottom: 1rem; }
+        .step-num { font-size: 3rem; color: var(--border); font-weight: 300; line-height: 1; margin-bottom: 1rem; }
+
+        /* Gallery */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+        .gallery-img { width: 100%; aspect-ratio: 1; object-fit: cover; filter: grayscale(100%); transition: filter 0.4s; }
+        .gallery-img:hover { filter: grayscale(0%); }
+
+        /* Testimonials */
+        .testimonial { padding: 2rem; border-left: 4px solid var(--accent); background: #fafafa; text-align: center; }
+
+        /* FAQ */
+        details { padding: 1.5rem 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+        details:first-of-type { border-top: 1px solid var(--border); }
+        summary { font-weight: 600; font-size: 1.1rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+        summary::-webkit-details-marker { display: none; }
+        details[open] summary { margin-bottom: 1rem; }
+
+        /* Contact */
+        .form-group { margin-bottom: 1.5rem; }
+        input, select, textarea { width: 100%; padding: 1rem; border: 1px solid var(--border); background: var(--bg); font-family: inherit; font-size: 1rem; outline: none; transition: border-color 0.2s; }
+        input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+        textarea { height: 150px; resize: vertical; }
+        .map { width: 100%; height: 300px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem; margin-top: 2rem; border: 1px solid var(--border); }
+
+        /* Footer */
+        footer { padding: 4rem 0; text-align: center; font-size: 0.9rem; color: var(--text-light); }
+        .footer-links { margin: 1.5rem 0; }
+        .footer-links a { color: var(--text); text-decoration: none; margin: 0 1rem; text-transform: uppercase; letter-spacing: 0.5px; font-size: 0.8rem; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .grid-2 { grid-template-columns: 1fr; gap: 2rem; }
+            header .container { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="logo">Fence Repair Houston</div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#work">Work</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero container">
+    <div class="hero-content">
+        <h1>Precision Fence Repair.</h1>
+        <p>Restoring integrity and security to your property through expert, no-nonsense repair services in the Houston area.</p>
+        <a href="#contact" class="btn">Get a Free Estimate</a>
+    </div>
+</section>
+
+<section id="about" class="container">
+    <h2>About Us.</h2>
+    <div class="grid-2">
+        <div>
+            <p>Fence Repair Houston was founded on a simple premise: do one thing, and do it exceptionally well. We focus on the repair and restoration of existing fencing structures.</p>
+            <p>Our minimalist approach means zero upselling and maximum efficiency. We diagnose the issue, propose a straightforward solution, and execute it with precision.</p>
+            <div class="badges">
+                <span class="badge">Fully Licensed</span>
+                <span class="badge">Insured</span>
+                <span class="badge">Local Specialists</span>
+            </div>
+        </div>
+        <div>
+            <img src="https://image.pollinations.ai/prompt/repairing%20broken%20wooden%20fence?width=800&height=600&nologo=true" alt="Fence Repair" style="width: 100%; aspect-ratio: 4/3; object-fit: cover;">
+        </div>
+    </div>
+</section>
+
+<section id="services" class="container">
+    <h2>Comprehensive Services.</h2>
+    <div class="grid-3">
+        <div class="card">
+            <h3>Wood Fence Repair</h3>
+            <p>Replacement of rotted posts, broken pickets, and sagging rails to restore structural integrity.</p>
+        </div>
+        <div class="card">
+            <h3>Gate Realignment</h3>
+            <p>Fixing dragging or misaligned gates, replacing hinges, and upgrading latch hardware.</p>
+        </div>
+        <div class="card">
+            <h3>Storm Damage</h3>
+            <p>Rapid response bracing and stabilization following severe Houston weather events.</p>
+        </div>
+        <div class="card">
+            <h3>Metal & Iron Fixes</h3>
+            <p>Welding repairs, rust treatment, and section replacement for wrought iron fences.</p>
+        </div>
+    </div>
+</section>
+
+<section id="process" class="container">
+    <h2>Our Process.</h2>
+    <div class="grid-3">
+        <div class="card">
+            <div class="step-num">01</div>
+            <h3>Assessment</h3>
+            <p>On-site evaluation to determine the exact cause and extent of the damage.</p>
+        </div>
+        <div class="card">
+            <div class="step-num">02</div>
+            <h3>Proposal</h3>
+            <p>A clear, itemized quote detailing the required repairs without hidden fees.</p>
+        </div>
+        <div class="card">
+            <div class="step-num">03</div>
+            <h3>Execution</h3>
+            <p>Efficient, clean repair work completed on schedule by our specialists.</p>
+        </div>
+    </div>
+</section>
+
+<section id="work" class="container">
+    <h2>Portfolio.</h2>
+    <div class="gallery">
+        <img src="https://image.pollinations.ai/prompt/fixing%20fence%20post?width=800&height=600&nologo=true" alt="Work" class="gallery-img">
+        <img src="https://image.pollinations.ai/prompt/gate%20hinge%20repair?width=800&height=600&nologo=true" alt="Work" class="gallery-img">
+        <img src="https://image.pollinations.ai/prompt/fence%20storm%20damage%20repair?width=800&height=600&nologo=true" alt="Work" class="gallery-img">
+        <img src="https://image.pollinations.ai/prompt/welding%20iron%20fence%20repair?width=800&height=600&nologo=true" alt="Work" class="gallery-img">
+    </div>
+</section>
+
+<section id="testimonials" class="container">
+    <h2>Explore More.</h2>
+    <div class="grid-3">
+        <div class="testimonial" style="grid-column: 1 / -1;">
+            <p>We are dedicated to providing the best service for our community.</p>
+            <br>
+            <a href="#" class="btn">Check out our business on Google Maps</a>
+        </div>
+    </div>
+</section>
+
+<section id="faq" class="container">
+    <h2>FAQ.</h2>
+    <div style="max-width: 800px;">
+        <details>
+            <summary>Do you build new fences? <span>+</span></summary>
+            <p>While our primary focus is repair, we do offer full replacements if the existing structure is beyond salvageable repair.</p>
+        </details>
+        <details>
+            <summary>How quickly can you respond to storm damage? <span>+</span></summary>
+            <p>We prioritize storm damage calls and typically dispatch a team quickly to stabilize the fence.</p>
+        </details>
+        <details>
+            <summary>Is there a warranty on repairs? <span>+</span></summary>
+            <p>Yes. We provide a workmanship warranty on all structural repairs.</p>
+        </details>
+    </div>
+</section>
+
+<section id="contact" class="container" style="border-bottom: none;">
+    <h2>Contact.</h2>
+    <div class="grid-2">
+        <div>
+            <form>
+                <div class="form-group"><input type="text" placeholder="Name" required></div>
+                <div class="form-group"><input type="email" placeholder="Email" required></div>
+                <div class="form-group"><input type="tel" placeholder="Phone"></div>
+                <div class="form-group">
+                    <select required>
+                        <option value="" disabled selected>Select Repair Type</option>
+                        <option value="wood">Wood Fence</option>
+                        <option value="gate">Gate Repair</option>
+                        <option value="metal">Metal/Iron</option>
+                        <option value="storm">Storm Damage</option>
+                    </select>
+                </div>
+                <div class="form-group"><textarea placeholder="Describe the issue" required></textarea></div>
+                <button type="submit" class="btn" style="width: 100%;">Submit Request</button>
+            </form>
+        </div>
+        <div>
+            <h3>Service Area & Hours</h3>
+            <p>Operating throughout the Greater Houston Area.</p>
+            <p style="margin-top: 1rem;">Monday - Friday: 8am - 5pm<br>Saturday & Sunday: Closed</p>
+            <p style="margin-top: 2rem;">T: (713) 555-0987<br>E: repairs@fencerepairhouston.com</p>
+            <div class="map">Map Area</div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="logo" style="margin-bottom: 1rem;">Fence Repair Houston</div>
+        <div class="footer-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+        </div>
+        <p>&copy; 2024 Fence Repair Houston. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    document.querySelectorAll('details').forEach(detail => {
+        detail.addEventListener('toggle', () => {
+            const span = detail.querySelector('summary span');
+            span.textContent = detail.open ? '-' : '+';
+        });
+    });
+</script>
+</body>
+</html>

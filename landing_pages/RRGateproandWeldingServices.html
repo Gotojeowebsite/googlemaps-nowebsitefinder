@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RR Gatepro and Welding Services | Bauhaus Style</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&display=swap');
+
+        :root {
+            --red: #E03C31;
+            --blue: #005A9C;
+            --yellow: #F0C808;
+            --black: #1A1A1A;
+            --white: #F4F4F4;
+            --gray: #CCCCCC;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Josefin Sans', sans-serif; background-color: var(--white); color: var(--black); line-height: 1.5; overflow-x: hidden; }
+
+        /* Typography */
+        h1, h2, h3 { font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+        h1 { font-size: 5rem; line-height: 0.9; margin-bottom: 2rem; }
+        h2 { font-size: 3rem; margin-bottom: 2rem; position: relative; display: inline-block; }
+        h2::before { content: ''; position: absolute; left: -20px; top: 10px; width: 10px; height: 100%; background-color: var(--red); z-index: -1; }
+        p { font-size: 1.1rem; font-weight: 300; margin-bottom: 1.5rem; }
+
+        /* Geometry & Layout */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+        section { padding: 100px 0; position: relative; }
+        
+        /* Nav */
+        header { position: sticky; top: 0; background: var(--white); border-bottom: 4px solid var(--black); z-index: 1000; padding: 1rem 0; }
+        header .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--black); }
+        .logo-shape { width: 20px; height: 20px; background-color: var(--blue); border-radius: 50%; }
+        nav { display: flex; gap: 2rem; }
+        nav a { text-decoration: none; color: var(--black); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; padding: 5px 10px; border: 2px solid transparent; }
+        nav a:hover { border-color: var(--black); background: var(--yellow); }
+
+        /* Buttons */
+        .btn { display: inline-block; padding: 15px 30px; border: 3px solid var(--black); background: var(--white); color: var(--black); text-decoration: none; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; transition: all 0.3s; cursor: pointer; position: relative; box-shadow: 5px 5px 0 var(--black); }
+        .btn:hover { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--black); }
+        .btn-red { background: var(--red); color: var(--white); border-color: var(--red); }
+        .btn-red:hover { background: var(--white); color: var(--red); border-color: var(--black); }
+
+        /* Hero */
+        .hero { height: 90vh; display: flex; align-items: center; position: relative; overflow: hidden; border-bottom: 10px solid var(--black); }
+        .hero-bg-shape { position: absolute; right: -10%; top: -10%; width: 50vw; height: 50vw; background-color: var(--yellow); border-radius: 50%; z-index: -1; }
+        .hero-line { position: absolute; left: 10%; bottom: 10%; width: 300px; height: 20px; background-color: var(--blue); transform: rotate(-45deg); z-index: -1; }
+        .hero-content { max-width: 800px; }
+        .hero-sub { font-size: 1.5rem; font-weight: 600; text-transform: uppercase; letter-spacing: 5px; color: var(--red); display: block; margin-bottom: 1rem; }
+
+        /* Grids */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+
+        /* About */
+        .about-img { position: relative; }
+        .about-img::after { content: ''; position: absolute; top: 20px; left: 20px; width: 100%; height: 100%; border: 5px solid var(--blue); z-index: -1; }
+        .about-img img { width: 100%; filter: grayscale(100%) contrast(120%); border: 5px solid var(--black); }
+        .badges { display: flex; gap: 1rem; margin-top: 2rem; }
+        .badge { padding: 10px; background: var(--black); color: var(--white); font-weight: 600; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+
+        /* Services */
+        .service-card { border: 4px solid var(--black); padding: 2rem; position: relative; transition: 0.3s; background: var(--white); }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 10px 10px 0 var(--gray); }
+        .service-icon { width: 50px; height: 50px; margin-bottom: 1rem; }
+        .sc-1 .service-icon { background: var(--red); }
+        .sc-2 .service-icon { background: var(--blue); border-radius: 50%; }
+        .sc-3 .service-icon { background: var(--yellow); clip-path: polygon(50% 0%, 0% 100%, 100% 100%); }
+        .sc-4 .service-icon { background: var(--black); border-radius: 25px 0 25px 0; }
+
+        /* Process */
+        .process-wrap { display: flex; flex-direction: column; gap: 0; }
+        .step { display: flex; border: 4px solid var(--black); border-bottom: none; }
+        .step:last-child { border-bottom: 4px solid var(--black); }
+        .step-num { width: 150px; background: var(--black); color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 4rem; font-weight: 700; padding: 2rem; }
+        .step:nth-child(even) .step-num { background: var(--red); }
+        .step-content { padding: 2rem; flex: 1; display: flex; flex-direction: column; justify-content: center; background: var(--white); }
+
+        /* Portfolio */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+        .gallery-item { position: relative; aspect-ratio: 1; border: 4px solid var(--black); overflow: hidden; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); transition: 0.5s; }
+        .gallery-item:hover img { filter: grayscale(0%); transform: scale(1.1); }
+        .gallery-item::before { content: ''; position: absolute; inset: 0; background: var(--yellow); mix-blend-mode: multiply; opacity: 0; transition: 0.3s; z-index: 1; pointer-events: none; }
+        .gallery-item:hover::before { opacity: 1; }
+
+        /* Testimonials */
+        .test-card { padding: 3rem 2rem; background: var(--gray); position: relative; border: 4px solid var(--black); text-align: center; }
+
+        /* FAQ */
+        details { border: 4px solid var(--black); margin-bottom: 1rem; background: var(--white); }
+        summary { padding: 1.5rem; font-weight: 700; font-size: 1.2rem; text-transform: uppercase; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: '+'; font-size: 2rem; color: var(--blue); }
+        details[open] summary::after { content: '-'; color: var(--red); }
+        details p { padding: 0 1.5rem 1.5rem; border-top: 4px solid var(--black); margin-top: 1rem; padding-top: 1rem; font-weight: 400; }
+
+        /* Contact */
+        .contact-section { background: var(--black); color: var(--white); border-top: 10px solid var(--red); padding: 80px 0; }
+        .contact-section h2 { color: var(--white); }
+        .contact-section h2::before { background-color: var(--yellow); }
+        .form-group { margin-bottom: 1.5rem; }
+        input, select, textarea { width: 100%; padding: 1rem; border: 3px solid var(--gray); background: transparent; color: var(--white); font-family: inherit; font-size: 1rem; outline: none; transition: 0.3s; }
+        input:focus, select:focus, textarea:focus { border-color: var(--yellow); background: rgba(255,255,255,0.05); }
+        textarea { height: 150px; resize: vertical; }
+        .info-box { background: var(--white); color: var(--black); padding: 3rem; border: 5px solid var(--blue); transform: translate(20px, -20px); }
+        .map { width: 100%; height: 200px; background: var(--gray); margin-top: 2rem; border: 3px solid var(--black); display: flex; align-items: center; justify-content: center; font-weight: 700; text-transform: uppercase; }
+
+        /* Footer */
+        footer { padding: 2rem 0; border-top: 4px solid var(--black); text-align: center; font-weight: 600; text-transform: uppercase; }
+        .footer-links a { color: var(--black); text-decoration: none; margin: 0 1rem; border-bottom: 2px solid transparent; }
+        .footer-links a:hover { border-color: var(--red); }
+
+        @media (max-width: 900px) {
+            h1 { font-size: 3.5rem; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .step { flex-direction: column; }
+            .step-num { width: 100%; height: 100px; }
+            .info-box { transform: translate(0, 0); margin-top: 2rem; }
+            header .container { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <a href="#" class="logo"><div class="logo-shape"></div> RR GATEPRO</a>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#process">Process</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-bg-shape"></div>
+    <div class="hero-line"></div>
+    <div class="container">
+        <div class="hero-content">
+            <span class="hero-sub">Form & Function</span>
+            <h1>Welding.<br>Gates.<br>Structure.</h1>
+            <p>Masterful metalwork and automated gate systems engineered with Bauhaus principles: honest materials, simple geometry, and absolute functionality.</p>
+            <a href="#contact" class="btn btn-red">Get an Estimate</a>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="container">
+    <div class="grid-2">
+        <div>
+            <h2>The Workshop</h2>
+            <p>RR Gatepro and Welding Services treats metal fabrication as an applied art. We strip away the unnecessary, focusing on the raw strength of steel and the precision of the weld.</p>
+            <p>With a focus on structural welding and automated systems, we deliver gates and fences that work flawlessly and stand as architectural statements.</p>
+            <div class="badges">
+                <span class="badge">Certified Welders</span>
+                <span class="badge">Insured</span>
+                <span class="badge">Functional Art</span>
+            </div>
+        </div>
+        <div class="about-img">
+            <img src="https://image.pollinations.ai/prompt/welding%20sparks%20metalwork%20gate?width=800&height=600&nologo=true" alt="Welding">
+        </div>
+    </div>
+</section>
+
+<section id="services" class="container">
+    <h2>Capabilities</h2>
+    <div class="grid-3">
+        <div class="service-card sc-1">
+            <div class="service-icon"></div>
+            <h3>Custom Gates</h3>
+            <p>Sliding and swing gates fabricated to exact geometric specifications using heavy-gauge steel and iron.</p>
+        </div>
+        <div class="service-card sc-2">
+            <div class="service-icon"></div>
+            <h3>Automation</h3>
+            <p>Integration of motors, sensors, and access control systems for seamless entry and exit.</p>
+        </div>
+        <div class="service-card sc-3">
+            <div class="service-icon"></div>
+            <h3>Structural Fencing</h3>
+            <p>Commercial and residential perimeter security defined by clean lines and unyielding materials.</p>
+        </div>
+        <div class="service-card sc-4">
+            <div class="service-icon"></div>
+            <h3>Mobile Welding</h3>
+            <p>On-site repairs and modifications, restoring integrity to existing metal structures.</p>
+        </div>
+    </div>
+</section>
+
+<section id="process" class="container">
+    <h2>Methodology</h2>
+    <div class="process-wrap">
+        <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+                <h3>Draft</h3>
+                <p>We analyze the site and draft precise blueprints, focusing on utility and proportion.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+                <h3>Forge</h3>
+                <p>Materials are cut, bent, and welded in our shop with uncompromising exactness.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+                <h3>Install</h3>
+                <p>The structure is planted and aligned on-site, motors calibrated, logic boards programmed.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="portfolio" class="container">
+    <h2>Archive</h2>
+    <div class="gallery">
+        <div class="gallery-item"><img src="https://image.pollinations.ai/prompt/custom%20steel%20sliding%20gate?width=800&height=600&nologo=true" alt="Work 1"></div>
+        <div class="gallery-item"><img src="https://image.pollinations.ai/prompt/automated%20driveway%20gate?width=800&height=600&nologo=true" alt="Work 2"></div>
+        <div class="gallery-item"><img src="https://image.pollinations.ai/prompt/structural%20iron%20fencing?width=800&height=600&nologo=true" alt="Work 3"></div>
+        <div class="gallery-item"><img src="https://image.pollinations.ai/prompt/welding%20metal%20fence%20repair?width=800&height=600&nologo=true" alt="Work 4"></div>
+        <div class="gallery-item"><img src="https://image.pollinations.ai/prompt/bauhaus%20style%20metal%20gate?width=800&height=600&nologo=true" alt="Work 5"></div>
+        <div class="gallery-item"><img src="https://image.pollinations.ai/prompt/modern%20industrial%20steel%20fence?width=800&height=600&nologo=true" alt="Work 6"></div>
+    </div>
+</section>
+
+<section class="container">
+    <h2>Client Review</h2>
+    <div class="grid-3">
+        <div class="test-card" style="grid-column: 1 / -1;">
+            <p style="margin-bottom: 20px;">We value transparency and honesty.</p>
+            <a href="#" class="btn btn-red">Leave us a review on Google Maps</a>
+        </div>
+    </div>
+</section>
+
+<section class="container" style="max-width: 800px;">
+    <h2>Data / FAQ</h2>
+    <details>
+        <summary>What metals do you work with?</summary>
+        <p>Primarily steel, iron, and aluminum. We select the material based on the structural requirements and environmental factors of the project.</p>
+    </details>
+    <details>
+        <summary>Do you service existing gate motors?</summary>
+        <p>Yes. We diagnose, repair, and replace components for all major brands of gate operators and access control panels.</p>
+    </details>
+    <details>
+        <summary>Is powder coating available?</summary>
+        <p>Absolutely. We highly recommend powder coating for all exterior fabrications to ensure longevity and a pristine finish in primary colors or matte black.</p>
+    </details>
+</section>
+
+<section id="contact" class="contact-section">
+    <div class="container grid-2">
+        <div>
+            <h2>Transmit Request</h2>
+            <form>
+                <div class="form-group"><input type="text" placeholder="NAME" required></div>
+                <div class="form-group"><input type="email" placeholder="EMAIL" required></div>
+                <div class="form-group"><input type="tel" placeholder="PHONE"></div>
+                <div class="form-group">
+                    <select required>
+                        <option value="" disabled selected>SELECT SERVICE</option>
+                        <option value="gate">CUSTOM GATE / AUTOMATION</option>
+                        <option value="fence">STRUCTURAL FENCING</option>
+                        <option value="weld">MOBILE WELDING / REPAIR</option>
+                    </select>
+                </div>
+                <div class="form-group"><textarea placeholder="PROJECT SPECS" required></textarea></div>
+                <button type="submit" class="btn btn-red" style="width: 100%;">SUBMIT</button>
+            </form>
+        </div>
+        <div class="info-box">
+            <h3 style="margin-bottom: 1rem; color: var(--blue);">Operations</h3>
+            <p><strong>ZONE:</strong> Houston Metro & Surrounding Sectors</p>
+            <p><strong>HOURS:</strong> MON-FRI 0700-1700</p>
+            <br>
+            <p><strong>COMMS:</strong> (555) 777-8899</p>
+            <p><strong>DATA:</strong> BUILD@RRGATEPRO.COM</p>
+            <div class="map">MAP RENDER</div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p style="margin-bottom: 1rem;">RR GATEPRO AND WELDING SERVICES &copy; 2024</p>
+        <div class="footer-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.querySelectorAll('details').forEach(detail => {
+        detail.addEventListener('click', (e) => {
+            document.querySelectorAll('details').forEach(d => {
+                if (d !== detail) d.removeAttribute('open');
+            });
+        });
+    });
+</script>
+</body>
+</html>

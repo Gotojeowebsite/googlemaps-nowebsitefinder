@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B&V fence company | Expert Fence Installation & Repair</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #15803d; /* Forest Green */
+            --primary-hover: #166534;
+            --text-main: #0f172a; /* Deep Slate */
+            --text-light: #475569;
+            --bg-main: #ffffff;
+            --bg-alt: #f8fafc;
+            --bg-accent: #f1f5f9;
+            --border-light: #e2e8f0;
+            
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Utilities */
+        .text-center { text-align: center; }
+        .mb-1 { margin-bottom: 8px; }
+        .mb-2 { margin-bottom: 16px; }
+        .mb-3 { margin-bottom: 24px; }
+        .mb-4 { margin-bottom: 32px; }
+        .mb-6 { margin-bottom: 48px; }
+
+        /* Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .image-zoom-container {
+            overflow: hidden;
+            border-radius: 16px;
+        }
+        .image-zoom-container img {
+            transition: transform 0.6s ease;
+        }
+        .hover-lift:hover .image-zoom-container img {
+            transform: scale(1.05);
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(21, 128, 61, 0); }
+            100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(21, 128, 61, 0); }
+        }
+
+        /* Floating CTA */
+        .floating-cta {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--primary);
+            color: white;
+            padding: 16px 28px;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 1.125rem;
+            box-shadow: var(--shadow-lg);
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: pulse-ring 2.5s infinite;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        .floating-cta:hover {
+            background-color: var(--primary-hover);
+            animation: none;
+            transform: scale(1.05);
+        }
+        .floating-cta svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        /* Header */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-light);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-img {
+            width: 54px;
+            height: 54px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 1px solid var(--border-light);
+        }
+
+        .contact-top {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .availability {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: #dcfce7;
+            padding: 8px 16px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .availability::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary);
+            border-radius: 50%;
+        }
+
+        .phone-link {
+            font-weight: 700;
+            font-size: 1.25rem;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .phone-link:hover {
+            color: var(--primary);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 100px 0;
+            background-color: var(--bg-alt);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(21,128,61,0.05) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -1.5px;
+            color: var(--text-main);
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            max-width: 540px;
+            line-height: 1.8;
+        }
+
+        .rating-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #fff;
+            padding: 10px 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 32px;
+            font-weight: 700;
+            color: var(--text-main);
+            border: 1px solid var(--border-light);
+        }
+
+        .star-icon {
+            color: #fbbf24;
+            font-size: 1.25rem;
+            display: flex;
+            gap: 2px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 18px 36px;
+            border-radius: 12px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-shadow: 0 4px 14px 0 rgba(21, 128, 61, 0.39);
+        }
+
+        .cta-button:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(21, 128, 61, 0.23);
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image-wrapper:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Section Global */
+        .section-padding {
+            padding: 100px 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 72px;
+        }
+
+        .section-header h2 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .section-header p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Services section */
+        .services {
+            background: var(--bg-main);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .service-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 24px;
+            border: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .service-card .image-zoom-container {
+            margin-bottom: 24px;
+            height: 240px;
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-main);
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            flex-grow: 1;
+            line-height: 1.7;
+        }
+
+        /* Value Prop (Why Invest) */
+        .value-prop {
+            background-color: var(--bg-alt);
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 48px;
+            margin-top: 48px;
+        }
+
+        .value-item {
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+            background: #fff;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .value-item:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .value-icon {
+            width: 56px;
+            height: 56px;
+            background-color: #dcfce7;
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .value-text h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .value-text p {
+            color: var(--text-light);
+        }
+
+        /* Material Comparison */
+        .materials {
+            background-color: var(--bg-main);
+        }
+
+        .material-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .material-split.reverse {
+            direction: rtl;
+        }
+        
+        .material-split.reverse > * {
+            direction: ltr;
+        }
+
+        .material-content h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .material-content p {
+            font-size: 1.125rem;
+            color: var(--text-light);
+            margin-bottom: 24px;
+            line-height: 1.8;
+        }
+
+        .material-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            height: 400px;
+        }
+
+        .material-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .material-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Guarantee Section */
+        .guarantee {
+            background-color: var(--text-main);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .guarantee::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(21,128,61,0.2) 0%, rgba(15,23,42,0) 100%);
+            pointer-events: none;
+        }
+
+        .guarantee-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .guarantee-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+
+        .guarantee h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 24px;
+        }
+
+        .guarantee p {
+            font-size: 1.25rem;
+            color: #cbd5e1;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        /* Banner */
+        .contact-banner {
+            background-color: var(--primary);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .contact-banner h2 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+        
+        .contact-banner p {
+            font-size: 1.25rem;
+            color: #dcfce7;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-banner .cta-button {
+            background-color: white;
+            color: var(--primary);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-banner .cta-button:hover {
+            background-color: #f8fafc;
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0 40px;
+            background: var(--bg-alt);
+            border-top: 1px solid var(--border-light);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text-main);
+        }
+        
+        .footer-logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: var(--text-light);
+            padding-top: 32px;
+            border-top: 1px solid var(--border-light);
+            font-size: 0.875rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-text h1 { font-size: 3.5rem; }
+            .services-grid { gap: 24px; }
+            .material-split { gap: 40px; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 48px;
+                text-align: center;
+            }
+            .hero-text p { margin: 0 auto 40px; }
+            .rating-badge { margin: 0 auto 32px; }
+            .services-grid { grid-template-columns: 1fr; }
+            .value-grid { grid-template-columns: 1fr; }
+            .material-split, .material-split.reverse {
+                grid-template-columns: 1fr;
+                direction: ltr;
+            }
+            .material-split.reverse > * { direction: ltr; }
+            .contact-top { display: none; }
+            .section-header h2 { font-size: 2.25rem; }
+            .hero-text h1 { font-size: 2.75rem; }
+            .footer-content { flex-direction: column; gap: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating CTA -->
+    <a href="tel:2816837050" class="floating-cta">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+        Call Now
+    </a>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAFV0f8C81iqb0s5_vXrkcFykyaT4iYBs5jZN0GWhCxI0hRG7MLpkfhkmxzpkJmN-IvT6tYHNaiiWQNxNoxygGfY599YaQaX4YUxtS8NfQMJKlYFgSXQHb0tL5FhNb88uS9UxC0O=s0" alt="B&V fence company Logo" class="logo-img">
+                B&V fence company
+            </div>
+            <div class="contact-top">
+                <span class="availability">Mon-Sat 8AM-6PM</span>
+                <a href="tel:2816837050" class="phone-link">
+                    <svg style="width: 20px; height: 20px; fill: currentColor;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+                    (281) 683-7050
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text animate-on-scroll">
+                <div class="rating-badge">
+                    <span class="star-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                    </span> 
+                    5.0 Star Google Rating
+                </div>
+                <h1>Premium Fencing Solutions for Texas Homes.</h1>
+                <p>We are B&V fence company. Top-rated fence installation and repair services committed to protecting and enhancing your property with unmatched craftsmanship and reliable service.</p>
+                <a href="tel:2816837050" class="cta-button">Get Your Free Estimate</a>
+            </div>
+            <div class="hero-image-wrapper animate-on-scroll delay-200">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAFV0f8C81iqb0s5_vXrkcFykyaT4iYBs5jZN0GWhCxI0hRG7MLpkfhkmxzpkJmN-IvT6tYHNaiiWQNxNoxygGfY599YaQaX4YUxtS8NfQMJKlYFgSXQHb0tL5FhNb88uS9UxC0O=s0" alt="B&V fence company Project">
+            </div>
+        </div>
+    </section>
+
+    <section class="services section-padding">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Our Specialized Services</h2>
+                <p>We combine premium materials with expert craftsmanship to build fences that last. Discover how we can transform your property's perimeter.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card hover-lift animate-on-scroll delay-100">
+                    <div class="image-zoom-container">
+                        <img src="https://image.pollinations.ai/prompt/beautiful_modern_wooden_privacy_fence_residential_home_sunny_day?width=800&height=600&nologo=true" alt="Residential Fencing">
+                    </div>
+                    <h3>Residential Fencing</h3>
+                    <p>Enhance the privacy and security of your home with our custom wood, vinyl, and metal options. A well-built fence not only protects your family and pets but also seamlessly integrates with your home's architecture, boosting curb appeal and defining your property lines with elegance.</p>
+                </div>
+                <div class="service-card hover-lift animate-on-scroll delay-200">
+                    <div class="image-zoom-container">
+                        <img src="https://image.pollinations.ai/prompt/sturdy_commercial_chain_link_fence_industrial_background?width=800&height=600&nologo=true" alt="Commercial Projects">
+                    </div>
+                    <h3>Commercial Projects</h3>
+                    <p>Durable and secure solutions designed specifically for commercial and industrial properties. We understand the unique security requirements of businesses. Our heavy-duty installations provide perimeter security, access control, and a professional appearance that stands up to demanding environments.</p>
+                </div>
+                <div class="service-card hover-lift animate-on-scroll delay-300">
+                    <div class="image-zoom-container">
+                        <img src="https://image.pollinations.ai/prompt/fence_repair_contractor_working_tools?width=800&height=600&nologo=true" alt="Expert Repairs">
+                    </div>
+                    <h3>Expert Repairs</h3>
+                    <p>Fast, reliable repair services to restore the structural integrity and appearance of your existing fence. From replacing rotted wood panels and fixing leaning posts to repairing damaged hinges on gates, our expert technicians extend the life of your fence and save you the cost of a full replacement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="value-prop section-padding">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Why Invest in a Quality Fence?</h2>
+                <p>A new fence is more than just a boundary; it's a valuable upgrade to your lifestyle and property value.</p>
+            </div>
+            <div class="value-grid">
+                <div class="value-item animate-on-scroll delay-100">
+                    <div class="value-icon">🔒</div>
+                    <div class="value-text">
+                        <h3>Security & Safety</h3>
+                        <p>Protect what matters most. A sturdy fence acts as a primary deterrent against intruders and keeps children and pets safely contained within your yard.</p>
+                    </div>
+                </div>
+                <div class="value-item animate-on-scroll delay-200">
+                    <div class="value-icon">🌿</div>
+                    <div class="value-text">
+                        <h3>Enhanced Privacy</h3>
+                        <p>Create your own personal oasis. Block out noisy streets and prying eyes, allowing you to relax and entertain in your outdoor space with complete peace of mind.</p>
+                    </div>
+                </div>
+                <div class="value-item animate-on-scroll delay-100">
+                    <div class="value-icon">📈</div>
+                    <div class="value-text">
+                        <h3>Property Value</h3>
+                        <p>A high-quality, professionally installed fence is a highly sought-after feature for homebuyers, offering an excellent return on investment by increasing your home's market value.</p>
+                    </div>
+                </div>
+                <div class="value-item animate-on-scroll delay-200">
+                    <div class="value-icon">✨</div>
+                    <div class="value-text">
+                        <h3>Curb Appeal</h3>
+                        <p>Elevate your home's aesthetic. The right fence frames your property beautifully, adding character, architectural structure, and a polished look to your landscape.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="materials section-padding">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Choosing the Right Material</h2>
+                <p>We work with a variety of premium materials to match your functional needs and stylistic preferences.</p>
+            </div>
+            
+            <div class="material-split animate-on-scroll">
+                <div class="material-content">
+                    <h3>Premium Wood Fencing</h3>
+                    <p>Classic, versatile, and natural. Wood fences offer unparalleled privacy and a traditional aesthetic that complements almost any home style in Texas. Built with treated lumber to resist rot and pests, they can be stained or painted to perfectly match your exterior.</p>
+                    <p><strong>Best for:</strong> Backyards, maximum privacy, creating secluded outdoor living areas, and classic residential styling.</p>
+                </div>
+                <div class="material-image">
+                    <img src="https://image.pollinations.ai/prompt/modern%20wood%20fence%20suburbs?width=800&height=800&nologo=true" alt="Modern Wood Fence in Suburbs">
+                </div>
+            </div>
+
+            <div class="material-split reverse animate-on-scroll">
+                <div class="material-content">
+                    <h3>Metal & Wrought Iron</h3>
+                    <p>Elegant, incredibly durable, and low-maintenance. Metal fences, including custom ornamental iron, offer a sophisticated, high-end look while providing robust security. They stand up exceptionally well to harsh weather elements without fading or warping.</p>
+                    <p><strong>Best for:</strong> Front yards, driveway gates, pool enclosures, and properties where visibility and airflow are desired without compromising on strength.</p>
+                </div>
+                <div class="material-image">
+                    <img src="https://image.pollinations.ai/prompt/wrought%20iron%20driveway%20gate%20modern%20home?width=800&height=800&nologo=true" alt="Wrought Iron Driveway Gate">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="guarantee section-padding">
+        <div class="container">
+            <div class="guarantee-content animate-on-scroll">
+                <div class="guarantee-icon">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+                <h2>Our Commitment to Quality</h2>
+                <p>At B&V fence company, we don't just build fences; we build trust. Our foundation is built on honesty, reliability, and superior workmanship. We source only premium-grade materials built to withstand the Texas climate and employ experienced installers who take pride in every detail. We guarantee clear communication from the initial estimate to the final inspection, ensuring your project is completed on time, within budget, and to your absolute satisfaction. With our 5.0 Star Google Rating, you can rest assured that your property is in expert hands.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-banner">
+        <div class="container animate-on-scroll">
+            <h2>Ready to transform your property?</h2>
+            <p>Our team is ready to discuss your needs and provide a customized solution. Get in touch today for prompt and reliable service.</p>
+            <a href="tel:2816837050" class="cta-button">Call Us Now: (281) 683-7050</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content animate-on-scroll">
+                <div class="footer-logo">
+                    <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAFV0f8C81iqb0s5_vXrkcFykyaT4iYBs5jZN0GWhCxI0hRG7MLpkfhkmxzpkJmN-IvT6tYHNaiiWQNxNoxygGfY599YaQaX4YUxtS8NfQMJKlYFgSXQHb0tL5FhNb88uS9UxC0O=s0" alt="B&V fence company Logo">
+                    B&V fence company
+                </div>
+                <div class="contact-info">
+                    <a href="tel:2816837050" style="font-weight: 600; color: var(--text-main);">(281) 683-7050</a>
+                </div>
+            </div>
+            <div class="footer-bottom animate-on-scroll">
+                <p>&copy; 2024 B&V fence company. All rights reserved. | Rating: 5.0 Stars on Google | Prompt & Reliable Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+            animatedElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>

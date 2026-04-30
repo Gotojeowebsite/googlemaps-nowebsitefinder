@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CZA Fence Company Houston | Material Design</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+        :root {
+            --primary: #6200ea;
+            --primary-variant: #3700b3;
+            --secondary: #ffab00;
+            --background: #f5f5f6;
+            --surface: #ffffff;
+            --error: #b00020;
+            --on-primary: #ffffff;
+            --on-secondary: #000000;
+            --on-background: #000000;
+            --on-surface: #000000;
+            --elevation-1: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+            --elevation-2: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23);
+            --elevation-3: 0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23);
+            --elevation-4: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
+            --transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Roboto', sans-serif; background-color: var(--background); color: var(--on-background); line-height: 1.6; }
+
+        /* App Bar (Header) */
+        header { position: sticky; top: 0; background-color: var(--primary); color: var(--on-primary); padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--elevation-2); z-index: 1000; }
+        .logo { font-size: 1.25rem; font-weight: 500; letter-spacing: 0.15px; }
+        nav { display: flex; gap: 20px; }
+        nav a { color: var(--on-primary); text-decoration: none; font-size: 0.875rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1.25px; transition: opacity 0.2s; }
+        nav a:hover { opacity: 0.8; }
+
+        /* Buttons */
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; height: 36px; border-radius: 4px; font-size: 0.875rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1.25px; cursor: pointer; transition: var(--transition); text-decoration: none; border: none; outline: none; }
+        .btn-contained { background-color: var(--secondary); color: var(--on-secondary); box-shadow: var(--elevation-1); }
+        .btn-contained:hover { box-shadow: var(--elevation-2); background-color: #ffc400; }
+        .btn-outlined { border: 1px solid rgba(255,255,255,0.5); color: var(--on-primary); }
+
+        /* Hero */
+        .hero { background: var(--primary-variant); color: var(--on-primary); padding: 100px 24px; text-align: center; position: relative; overflow: hidden; box-shadow: var(--elevation-1); }
+        .hero::after { content: ''; position: absolute; bottom: -50px; left: 0; right: 0; height: 100px; background: var(--background); transform: skewY(-2deg); z-index: 0; }
+        .hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+        .hero h1 { font-size: 3.75rem; font-weight: 300; letter-spacing: -0.5px; margin-bottom: 24px; }
+        .hero p { font-size: 1.5rem; font-weight: 400; letter-spacing: 0; margin-bottom: 32px; opacity: 0.9; }
+
+        /* General Sections */
+        section { padding: 80px 24px; max-width: 1200px; margin: 0 auto; }
+        h2 { font-size: 2.125rem; font-weight: 400; letter-spacing: 0.25px; margin-bottom: 40px; text-align: center; color: var(--primary); }
+
+        /* Cards */
+        .card { background-color: var(--surface); border-radius: 4px; box-shadow: var(--elevation-1); transition: var(--transition); overflow: hidden; }
+        .card:hover { box-shadow: var(--elevation-3); }
+
+        /* About */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        .about-card { padding: 32px; }
+        .badges-container { display: flex; gap: 10px; margin-top: 20px; }
+        .chip { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 16px; background-color: #e0e0e0; color: rgba(0,0,0,0.87); font-size: 0.875rem; }
+
+        /* Services */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+        .service-card { display: flex; flex-direction: column; }
+        .service-card-img { height: 160px; background-color: #ccc; }
+        .service-card-content { padding: 16px; flex-grow: 1; }
+        .service-card-title { font-size: 1.25rem; font-weight: 500; margin-bottom: 8px; }
+
+        /* Process */
+        .process-stepper { display: flex; flex-direction: column; gap: 24px; max-width: 600px; margin: 0 auto; }
+        .step { display: flex; gap: 16px; }
+        .step-indicator { width: 40px; height: 40px; border-radius: 50%; background-color: var(--primary); color: white; display: flex; justify-content: center; align-items: center; font-weight: bold; flex-shrink: 0; box-shadow: var(--elevation-1); }
+        .step-content { background: var(--surface); padding: 16px; border-radius: 4px; box-shadow: var(--elevation-1); flex-grow: 1; }
+
+        /* Gallery */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+        .gallery-card { aspect-ratio: 1; background: #ddd; position: relative; cursor: pointer; }
+        .gallery-card img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+        .gallery-card:hover img { filter: brightness(0.7); }
+        .gallery-overlay { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; opacity: 0; transition: var(--transition); color: white; font-weight: 500; font-size: 1.2rem; }
+        .gallery-card:hover .gallery-overlay { opacity: 1; }
+
+        /* Testimonials */
+        .test-grid { display: grid; grid-template-columns: 1fr; gap: 24px; text-align: center; }
+        .test-card { padding: 24px; }
+
+        /* FAQ */
+        .faq-accordion { border-radius: 4px; box-shadow: var(--elevation-1); background: var(--surface); overflow: hidden; }
+        .faq-item { border-bottom: 1px solid rgba(0,0,0,0.12); }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-item details { padding: 16px 24px; cursor: pointer; }
+        .faq-item summary { font-size: 1rem; font-weight: 500; outline: none; list-style: none; display: flex; justify-content: space-between; }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item p { margin-top: 16px; color: rgba(0,0,0,0.6); }
+
+        /* Contact & Forms */
+        .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .text-field { position: relative; margin-bottom: 24px; }
+        .text-field input, .text-field select, .text-field textarea { width: 100%; padding: 16px 12px 8px; border: none; border-bottom: 1px solid rgba(0,0,0,0.42); background: rgba(0,0,0,0.04); border-radius: 4px 4px 0 0; font-family: inherit; font-size: 1rem; transition: var(--transition); }
+        .text-field input:focus, .text-field select:focus, .text-field textarea:focus { outline: none; border-bottom: 2px solid var(--primary); background: rgba(98, 0, 234, 0.04); }
+        .map-box { height: 300px; background: #e0e0e0; display: flex; align-items: center; justify-content: center; color: rgba(0,0,0,0.6); font-weight: 500; border-radius: 4px; box-shadow: var(--elevation-1); }
+
+        /* Footer */
+        footer { background-color: #212121; color: white; padding: 48px 24px 24px; text-align: center; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; margin-bottom: 48px; text-align: left; }
+        .footer-col h4 { font-size: 1.25rem; margin-bottom: 16px; color: var(--secondary); }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 8px; }
+        .footer-col ul li a { color: rgba(255,255,255,0.7); text-decoration: none; transition: var(--transition); }
+        .footer-col ul li a:hover { color: white; }
+
+        @media (max-width: 768px) {
+            .about-grid, .contact-wrap { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.5rem; }
+            header { flex-direction: column; height: auto; padding: 16px; gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">CZA FENCE CO.</div>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Work</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <div class="hero-content">
+        <h1>Solid Fencing Solutions in Houston</h1>
+        <p>Premium materials, expert craftsmanship, and unmatched durability for your residential and commercial properties.</p>
+        <a href="#contact" class="btn btn-contained" style="height: 48px; padding: 0 32px; font-size: 1rem;">Get a Free Estimate</a>
+    </div>
+</div>
+
+<section id="about">
+    <h2>About Us</h2>
+    <div class="about-grid">
+        <div class="card about-card">
+            <h3>Building Trust in Houston</h3>
+            <p style="margin-top: 16px;">CZA Fence Company is Houston's premier fencing contractor. We believe in doing the job right the first time, using high-quality materials and modern installation techniques to ensure your fence stands the test of time and weather.</p>
+            <div class="badges-container">
+                <span class="chip">Licensed</span>
+                <span class="chip">Bonded</span>
+                <span class="chip">Fully Insured</span>
+            </div>
+        </div>
+        <div class="card gallery-card" style="aspect-ratio: auto; height: 100%;">
+            <img src="https://image.pollinations.ai/prompt/sturdy%20residential%20wood%20fence%20houston?width=800&height=600&nologo=true" alt="About CZA">
+        </div>
+    </div>
+</section>
+
+<section id="services">
+    <h2>Comprehensive Services</h2>
+    <div class="services-grid">
+        <div class="card service-card">
+            <div class="service-card-img" style="background: url('https://image.pollinations.ai/prompt/residential%20fencing%20wood?width=800&height=600&nologo=true') center/cover;"></div>
+            <div class="service-card-content">
+                <h3 class="service-card-title">Residential Fencing</h3>
+                <p>Wood, vinyl, and chain-link options to secure your home and boost curb appeal.</p>
+            </div>
+        </div>
+        <div class="card service-card">
+            <div class="service-card-img" style="background: url('https://image.pollinations.ai/prompt/commercial%20automated%20gate?width=800&height=600&nologo=true') center/cover;"></div>
+            <div class="service-card-content">
+                <h3 class="service-card-title">Commercial Gates</h3>
+                <p>Heavy-duty automated gates and access control systems for maximum security.</p>
+            </div>
+        </div>
+        <div class="card service-card">
+            <div class="service-card-img" style="background: url('https://image.pollinations.ai/prompt/custom%20metalwork%20fence?width=800&height=600&nologo=true') center/cover;"></div>
+            <div class="service-card-content">
+                <h3 class="service-card-title">Custom Fabrication</h3>
+                <p>Wrought iron and custom metalwork fabricated locally in our Houston shop.</p>
+            </div>
+        </div>
+        <div class="card service-card">
+            <div class="service-card-img" style="background: url('https://image.pollinations.ai/prompt/fence%20storm%20repair?width=800&height=600&nologo=true') center/cover;"></div>
+            <div class="service-card-content">
+                <h3 class="service-card-title">Storm Repairs</h3>
+                <p>Rapid response repair services for fences damaged by severe Houston weather.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="process">
+    <h2>Our Process</h2>
+    <div class="process-stepper">
+        <div class="step">
+            <div class="step-indicator">1</div>
+            <div class="step-content">
+                <h4>Consultation & Quote</h4>
+                <p>We visit your property, discuss your needs, and provide a transparent, detailed estimate.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-indicator">2</div>
+            <div class="step-content">
+                <h4>Design & Permitting</h4>
+                <p>We handle all necessary HOA approvals and city permits for your specific area.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-indicator">3</div>
+            <div class="step-content">
+                <h4>Professional Installation</h4>
+                <p>Our expert crews install your fence swiftly, maintaining a clean worksite.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-indicator">4</div>
+            <div class="step-content">
+                <h4>Final Walkthrough</h4>
+                <p>We review the completed work with you to ensure 100% satisfaction.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="portfolio">
+    <h2>Project Portfolio</h2>
+    <div class="gallery-grid">
+        <div class="card gallery-card">
+            <img src="https://image.pollinations.ai/prompt/cedar%20privacy%20fence?width=800&height=600&nologo=true" alt="Project">
+            <div class="gallery-overlay">Cedar Privacy</div>
+        </div>
+        <div class="card gallery-card">
+            <img src="https://image.pollinations.ai/prompt/wrought%20iron%20fence?width=800&height=600&nologo=true" alt="Project">
+            <div class="gallery-overlay">Wrought Iron</div>
+        </div>
+        <div class="card gallery-card">
+            <img src="https://image.pollinations.ai/prompt/commercial%20security%20gate?width=800&height=600&nologo=true" alt="Project">
+            <div class="gallery-overlay">Commercial Gate</div>
+        </div>
+        <div class="card gallery-card">
+            <img src="https://image.pollinations.ai/prompt/vinyl%20picket%20fence?width=800&height=600&nologo=true" alt="Project">
+            <div class="gallery-overlay">Vinyl Picket</div>
+        </div>
+    </div>
+</section>
+
+<section id="testimonials">
+    <h2>Connect With Us</h2>
+    <div class="test-grid">
+        <div class="card test-card">
+            <p>Curious about our past work?</p>
+            <a href="#contact" class="btn btn-contained" style="margin-top: 16px;">Check out our business on Google Maps</a>
+        </div>
+    </div>
+</section>
+
+<section id="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-accordion">
+        <div class="faq-item">
+            <details>
+                <summary>Do you help with HOA approvals? <span class="material-icons">+</span></summary>
+                <p>Yes, we can provide all necessary documentation, specs, and drawings required by your specific Homeowners Association.</p>
+            </details>
+        </div>
+        <div class="faq-item">
+            <details>
+                <summary>How deep do you set your posts? <span class="material-icons">+</span></summary>
+                <p>For standard residential fences, we set our posts a minimum of 24 inches deep in solid concrete to withstand high winds.</p>
+            </details>
+        </div>
+        <div class="faq-item">
+            <details>
+                <summary>Do you offer financing? <span class="material-icons">+</span></summary>
+                <p>Yes, we partner with several local financial institutions to offer flexible financing options for larger projects.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact-wrap">
+        <div class="card" style="padding: 32px;">
+            <form>
+                <div class="text-field">
+                    <input type="text" placeholder="Full Name" required>
+                </div>
+                <div class="text-field">
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="text-field">
+                    <input type="tel" placeholder="Phone Number">
+                </div>
+                <div class="text-field">
+                    <select required>
+                        <option value="" disabled selected>Service Needed</option>
+                        <option value="residential">Residential Fencing</option>
+                        <option value="commercial">Commercial Gate</option>
+                        <option value="repair">Repair</option>
+                        <option value="custom">Custom Fab</option>
+                    </select>
+                </div>
+                <div class="text-field">
+                    <textarea placeholder="Project Details" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-contained" style="width: 100%; height: 48px;">Send Inquiry</button>
+            </form>
+        </div>
+        <div>
+            <div class="card" style="padding: 32px; margin-bottom: 24px;">
+                <h3 style="margin-bottom: 16px; color: var(--primary);">Service Area & Hours</h3>
+                <p>Serving the Greater Houston Area including Katy, Sugar Land, Cypress, and The Woodlands.</p>
+                <ul style="list-style: none; margin-top: 16px;">
+                    <li><strong>Mon - Fri:</strong> 8:00 AM - 6:00 PM</li>
+                    <li><strong>Saturday:</strong> 9:00 AM - 2:00 PM</li>
+                    <li><strong>Sunday:</strong> Closed</li>
+                </ul>
+                <div style="margin-top: 16px;">
+                    <p><strong>Phone:</strong> (713) 555-0199</p>
+                    <p><strong>Email:</strong> info@czafencehouston.com</p>
+                </div>
+            </div>
+            <div class="map-box">
+                Google Maps Integration
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-col">
+            <h4>CZA Fence Company</h4>
+            <p style="color: rgba(255,255,255,0.7); max-width: 300px;">Houston's trusted partner for premium fencing and automated gates.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Legal</h4>
+            <ul>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+            </ul>
+        </div>
+    </div>
+    <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; color: rgba(255,255,255,0.5); font-size: 0.875rem;">
+        &copy; 2024 CZA Fence Company Houston. All rights reserved.
+    </div>
+</footer>
+
+<script>
+    document.querySelectorAll('details').forEach(detail => {
+        detail.addEventListener('toggle', () => {
+            const span = detail.querySelector('summary span');
+            span.textContent = detail.open ? '-' : '+';
+        });
+    });
+</script>
+</body>
+</html>

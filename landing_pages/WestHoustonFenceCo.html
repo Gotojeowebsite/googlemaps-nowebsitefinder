@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>West Houston Fence Co. | Modernist</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@300;400;700&display=swap');
+
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --gray: #e5e5e5;
+            --dark-gray: #333333;
+            --accent: #d92121; /* A sharp red accent typical of some modernist palettes */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.5; font-weight: 300; -webkit-font-smoothing: antialiased; }
+
+        /* Typography */
+        h1, h2, h3, h4 { font-weight: 700; text-transform: uppercase; letter-spacing: -0.02em; }
+        h1 { font-size: 5vw; line-height: 1; margin-bottom: 2rem; max-width: 900px; }
+        h2 { font-size: 3rem; margin-bottom: 2rem; }
+        p { font-size: 1.125rem; margin-bottom: 1.5rem; max-width: 700px; color: var(--dark-gray); }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+        section { padding: 120px 0; border-bottom: 1px solid var(--text-color); }
+        section:last-of-type { border-bottom: none; }
+
+        /* Header */
+        header { position: sticky; top: 0; background-color: var(--bg-color); border-bottom: 2px solid var(--text-color); z-index: 1000; padding: 20px 0; }
+        header .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 700; text-transform: uppercase; text-decoration: none; color: var(--text-color); letter-spacing: -0.05em; }
+        nav { display: flex; gap: 40px; }
+        nav a { text-decoration: none; color: var(--text-color); font-weight: 700; text-transform: uppercase; font-size: 0.875rem; transition: color 0.2s; }
+        nav a:hover { color: var(--accent); }
+
+        /* Buttons */
+        .btn { display: inline-block; padding: 15px 40px; background-color: var(--text-color); color: var(--bg-color); text-decoration: none; font-weight: 700; text-transform: uppercase; font-size: 0.875rem; transition: background-color 0.2s; border: none; cursor: pointer; }
+        .btn:hover { background-color: var(--accent); }
+
+        /* Hero */
+        .hero { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; position: relative; }
+        .hero-img { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); width: 45%; height: 70%; object-fit: cover; z-index: -1; filter: grayscale(100%); transition: filter 0.5s; }
+        .hero:hover .hero-img { filter: grayscale(0%); }
+
+        /* Grids */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; }
+
+        /* About */
+        .badges { display: flex; gap: 20px; margin-top: 40px; }
+        .badge { border: 1px solid var(--text-color); padding: 10px 20px; font-size: 0.875rem; font-weight: 700; text-transform: uppercase; }
+
+        /* Services */
+        .service-card { padding: 40px; background-color: var(--gray); transition: background-color 0.3s; }
+        .service-card:hover { background-color: var(--text-color); color: var(--bg-color); }
+        .service-card:hover p { color: var(--gray); }
+        .service-card h3 { font-size: 1.5rem; margin-bottom: 20px; }
+
+        /* Process */
+        .process-step { border-top: 2px solid var(--text-color); padding-top: 20px; margin-bottom: 40px; }
+        .process-num { font-size: 4rem; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 10px; }
+
+        /* Gallery */
+        .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .gallery-item { aspect-ratio: 1; overflow: hidden; background: var(--gray); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); transition: transform 0.5s, filter 0.5s; }
+        .gallery-item:hover img { transform: scale(1.05); filter: grayscale(0%); }
+
+        /* Testimonials */
+        .test-wrap { display: flex; gap: 40px; overflow-x: auto; padding-bottom: 40px; scroll-snap-type: x mandatory; }
+        .test-card { flex: 0 0 400px; scroll-snap-align: start; border-left: 5px solid var(--accent); padding-left: 30px; text-align: center; }
+
+        /* FAQ */
+        .faq-box { max-width: 900px; }
+        details { border-bottom: 1px solid var(--gray); padding: 20px 0; cursor: pointer; }
+        summary { font-size: 1.25rem; font-weight: 700; outline: none; list-style: none; display: flex; justify-content: space-between; text-transform: uppercase; }
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: '＋'; transition: transform 0.3s; }
+        details[open] summary::after { transform: rotate(45deg); }
+        details p { margin-top: 20px; margin-bottom: 0; }
+
+        /* Contact */
+        .contact-form input, .contact-form select, .contact-form textarea { width: 100%; padding: 20px; margin-bottom: 20px; border: 1px solid var(--gray); background: var(--gray); font-family: inherit; font-size: 1rem; outline: none; transition: border-color 0.3s; }
+        .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { border-color: var(--text-color); }
+        .contact-form textarea { height: 200px; resize: vertical; }
+        .contact-info h3 { margin-bottom: 20px; }
+        .map { width: 100%; height: 300px; background-color: var(--text-color); color: var(--bg-color); display: flex; align-items: center; justify-content: center; font-weight: 700; text-transform: uppercase; margin-top: 40px; }
+
+        /* Footer */
+        footer { padding: 60px 0; background-color: var(--text-color); color: var(--bg-color); }
+        .footer-content { display: flex; justify-content: space-between; align-items: flex-end; }
+        .footer-logo { font-size: 2rem; font-weight: 700; text-transform: uppercase; }
+        .footer-links a { color: var(--gray); text-decoration: none; margin-left: 30px; font-weight: 700; text-transform: uppercase; font-size: 0.875rem; }
+        .footer-links a:hover { color: var(--accent); }
+
+        @media (max-width: 1024px) {
+            h1 { font-size: 4rem; }
+            .hero-img { display: none; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .gallery { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            header .container { flex-direction: column; gap: 20px; }
+            nav { gap: 20px; flex-wrap: wrap; justify-content: center; }
+            .gallery { grid-template-columns: 1fr; }
+            .footer-content { flex-direction: column; align-items: flex-start; gap: 40px; }
+            .footer-links a { margin-left: 0; margin-right: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <a href="#" class="logo">West Houston Fence Co.</a>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#process">Process</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero container">
+    <h1>Defining Boundaries with Precision & Purpose.</h1>
+    <p>Modern fencing solutions for West Houston. Clean lines, robust materials, and flawless execution.</p>
+    <div>
+        <a href="#contact" class="btn">Initiate Project</a>
+    </div>
+    <img src="https://image.pollinations.ai/prompt/modern%20minimalist%20fence%20design?width=800&height=600&nologo=true" alt="Modern Fence" class="hero-img">
+</section>
+
+<section id="about" class="container">
+    <div class="grid-2">
+        <div>
+            <h2>Objective</h2>
+            <p>West Houston Fence Co. operates on the principle that architectural elements must be both profoundly functional and aesthetically disciplined. We construct boundaries that secure property while respecting the surrounding landscape and architecture.</p>
+            <p>Our team brings rigorous standards to every installation, utilizing industrial-grade materials suited for the demanding Texas climate.</p>
+            <div class="badges">
+                <span class="badge">Fully Licensed</span>
+                <span class="badge">Insured</span>
+            </div>
+        </div>
+        <div>
+            <img src="https://image.pollinations.ai/prompt/modern%20fencing%20construction?width=800&height=600&nologo=true" alt="Construction" style="width: 100%; filter: grayscale(100%);">
+        </div>
+    </div>
+</section>
+
+<section id="services" class="container">
+    <h2>Services</h2>
+    <div class="grid-3">
+        <div class="service-card">
+            <h3>Residential Structure</h3>
+            <p>Implementation of privacy and perimeter fencing using high-grade timber, vinyl, and composite materials.</p>
+        </div>
+        <div class="service-card">
+            <h3>Commercial Access</h3>
+            <p>Installation of heavy-duty steel gating systems, access controls, and security fencing for enterprise locations.</p>
+        </div>
+        <div class="service-card">
+            <h3>Remediation</h3>
+            <p>Structural repair and stabilization of existing fences compromised by weather or material fatigue.</p>
+        </div>
+    </div>
+</section>
+
+<section id="process" class="container">
+    <h2>Execution</h2>
+    <div class="grid-3">
+        <div class="process-step">
+            <div class="process-num">01</div>
+            <h3>Analysis</h3>
+            <p>Site inspection, material selection, and precise measurement mapping.</p>
+        </div>
+        <div class="process-step">
+            <div class="process-num">02</div>
+            <h3>Logistics</h3>
+            <p>Procurement of materials, permit acquisition, and utility clearance.</p>
+        </div>
+        <div class="process-step">
+            <div class="process-num">03</div>
+            <h3>Construction</h3>
+            <p>Efficient, accurate installation adhering to strict structural tolerances.</p>
+        </div>
+    </div>
+</section>
+
+<section id="gallery" class="container">
+    <h2>Index of Work</h2>
+    <div class="gallery">
+        <div class="gallery-item"><img src="https://image.pollinations.ai/prompt/modern%20wood%20privacy%20fence?width=800&height=600&nologo=true" alt="Work"></div>
+        <div class="gallery-item"><img src="https://image.pollinations.ai/prompt/industrial%20steel%20fencing?width=800&height=600&nologo=true" alt="Work"></div>
+        <div class="gallery-item"><img src="https://image.pollinations.ai/prompt/clean%20lines%20residential%20fence?width=800&height=600&nologo=true" alt="Work"></div>
+        <div class="gallery-item"><img src="https://image.pollinations.ai/prompt/commercial%20access%20gate?width=800&height=600&nologo=true" alt="Work"></div>
+        <div class="gallery-item"><img src="https://image.pollinations.ai/prompt/modern%20architectural%20fence?width=800&height=600&nologo=true" alt="Work"></div>
+        <div class="gallery-item"><img src="https://image.pollinations.ai/prompt/sturdy%20modernist%20fence?width=800&height=600&nologo=true" alt="Work"></div>
+    </div>
+</section>
+
+<section class="container">
+    <h2>Client Network</h2>
+    <div class="test-wrap" style="justify-content: center;">
+        <div class="test-card" style="border: none;">
+            <p style="margin-bottom: 20px;">Explore what others are saying about us online.</p>
+            <a href="#contact" class="btn">Check out our business on Google Maps</a>
+        </div>
+    </div>
+</section>
+
+<section class="container">
+    <h2>Information</h2>
+    <div class="faq-box">
+        <details>
+            <summary>Material Specifications</summary>
+            <p>We source premium cedar, heavy-gauge steel, and commercial-grade vinyl. Material selection is based strictly on project requirements and longevity.</p>
+        </details>
+        <details>
+            <summary>Project Timelines</summary>
+            <p>Standard residential perimeters are completed efficiently. Commercial and custom fabrication projects require individual timeline assessments.</p>
+        </details>
+        <details>
+            <summary>Warranties</summary>
+            <p>All structural installations carry a workmanship guarantee. Material warranties vary by manufacturer.</p>
+        </details>
+    </div>
+</section>
+
+<section id="contact" class="container">
+    <div class="grid-2">
+        <div>
+            <h2>Contact</h2>
+            <form class="contact-form">
+                <input type="text" placeholder="Name" required>
+                <input type="email" placeholder="Email" required>
+                <input type="tel" placeholder="Phone">
+                <select required>
+                    <option value="" disabled selected>Select Requirement</option>
+                    <option value="residential">Residential Setup</option>
+                    <option value="commercial">Commercial Access</option>
+                    <option value="repair">Maintenance</option>
+                </select>
+                <textarea placeholder="Project Details" required></textarea>
+                <button type="submit" class="btn" style="width: 100%;">Submit Data</button>
+            </form>
+        </div>
+        <div class="contact-info">
+            <h3>Operations Hub</h3>
+            <p>Serving West Houston, Katy, and surrounding sectors.</p>
+            <br>
+            <p><strong>T:</strong> (713) 555-8080</p>
+            <p><strong>E:</strong> info@westhoustonfence.com</p>
+            <br>
+            <p><strong>Hours:</strong> Mon - Fri, 0800 - 1700</p>
+            <div class="map">Map Data Unavailable</div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container footer-content">
+        <div>
+            <div class="footer-logo">West Houston Fence Co.</div>
+            <p style="color: var(--gray); margin-top: 10px; font-size: 0.875rem;">&copy; 2024. All Rights Reserved.</p>
+        </div>
+        <div class="footer-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.querySelectorAll('details').forEach(detail => {
+        detail.addEventListener('click', () => {
+            document.querySelectorAll('details').forEach(d => {
+                if (d !== detail) d.removeAttribute('open');
+            });
+        });
+    });
+</script>
+</body>
+</html>
